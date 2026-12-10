@@ -385,7 +385,7 @@
               .join("") +
             "</div>",
           "chart-card",
-        ) 
+        )
       );
     }
     if (pageKey === "reservations") {

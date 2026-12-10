@@ -491,6 +491,16 @@ p {
   border-radius: var(--card-radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease),
+    border-color var(--ease);
+}
+.card:hover,
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--muted-border);
+  box-shadow: var(--shadow-hover);
 }
 .card + .card {
   margin-top: var(--space);
@@ -573,6 +583,10 @@ p {
   border-radius: var(--card-radius);
   background: var(--surface);
   box-shadow: var(--shadow);
+  transition:
+    transform var(--ease),
+    box-shadow var(--ease),
+    border-color var(--ease);
 }
 .stat-label {
   color: var(--muted);
@@ -745,7 +759,6 @@ p {
 .muted {
   color: var(--muted);
 }
-
 /* ---------- Reservation rows ---------- */
 .list {
   display: grid;
