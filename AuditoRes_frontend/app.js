@@ -34,6 +34,7 @@
     String(date.getMonth() + 1).padStart(2, "0") +
     "-" +
     String(date.getDate()).padStart(2, "0");
+<<<<<<< HEAD
   const isQueueReservation = (reservation) => {
     if (reservation.status === "Pending") return reservation.date >= isoDay(new Date());
     if (reservation.status === "Approved")
@@ -41,6 +42,11 @@
         (reservation.date === isoDay(new Date()) && !reservationHasEnded(reservation));
     return false;
   };
+=======
+  const isQueueReservation = (reservation) =>
+    ["Pending", "Approved"].includes(reservation.status) &&
+    reservation.date >= isoDay(new Date());
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
   const isHistoryReservation = (reservation) =>
     !isQueueReservation(reservation);
   const addDays = (date, amount) => {
@@ -54,7 +60,10 @@
     reservations: "admin-reservations.html",
     calendar: "admin-calendar.html",
     users: "admin-users.html",
+<<<<<<< HEAD
     feedback: "admin-feedback.html",
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     history: "admin-history.html",
     logs: "admin-logs.html",
     profile: "admin-profile.html",
@@ -65,7 +74,10 @@
     reserve: "user-reservation.html",
     reservations: "user-reservations.html",
     history: "user-history.html",
+<<<<<<< HEAD
     reviews: "user-reviews.html",
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     profile: "user-profile.html",
   };
   const isAdminPage = currentPage.indexOf("admin-") === 0;
@@ -217,6 +229,7 @@
       "</div></article>"
     );
   }
+<<<<<<< HEAD
   function reservationHasEnded(reservation) {
     const end = new Date(reservation.date + "T" + reservation.endTime + ":00");
     return end.getTime() <= Date.now();
@@ -226,6 +239,8 @@
     if (existing) return '<div class="notice" style="margin-top:10px"><strong>Feedback submitted</strong><p class="muted">Your rating: ' + esc(existing.rating) + '/5 · ' + esc(existing.comment) + '</p></div>';
     return '<form class="feedback-form card" data-reservation-id="' + esc(reservation.id) + '" style="margin-top:12px;padding:16px"><h3>How was your auditorium experience?</h3><p class="muted">Your reservation has ended. Share your feedback to help us improve the auditorium services.</p><label class="field">Rating<select name="rating" required><option value="">Select a rating</option><option value="5">5 - Excellent</option><option value="4">4 - Very good</option><option value="3">3 - Good</option><option value="2">2 - Fair</option><option value="1">1 - Poor</option></select></label><label class="field">Your feedback<textarea name="comment" rows="3" minlength="3" maxlength="2000" placeholder="Tell us about your experience..." required></textarea></label><p class="form-message" aria-live="polite"></p><button class="primary-button" type="submit">Send feedback</button></form>';
   }
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
   function timeline(items, showUser, emptyMarkup) {
     if (!items.length)
       return (
@@ -268,9 +283,12 @@
                 return (
                   '<div class="timeline-item">' +
                   reservationCard(item, { admin: showUser }) +
+<<<<<<< HEAD
                   (!showUser && ["Completed", "Approved"].includes(item.status) && reservationHasEnded(item)
                     ? feedbackFormMarkup(item)
                     : "") +
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
                   "</div>"
                 );
               })
@@ -482,6 +500,7 @@
         "</div>"
       );
     }
+<<<<<<< HEAD
     if (pageKey === "feedback") {
       const feedbacks = D.state.feedbacks || [];
       const average = feedbacks.length
@@ -503,6 +522,8 @@
         '<div id="feedback-list" class="section-stack"></div>'
       );
     }
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     if (pageKey === "logs")
       return (
         pageHeader(
@@ -616,6 +637,7 @@
         ) +
         "</div>"
       );
+<<<<<<< HEAD
     if (pageKey === "reviews") return userReviewsPage();
     if (pageKey === "profile") return profilePage(false);
     return pageHeader("Your space", "Dashboard", "");
@@ -642,6 +664,11 @@
       card('Review history <span class="count-pill">' + mine.length + '</span>', '<p class="muted card-note">Your reviews are shown from newest to oldest.</p><div class="section-stack">' + cards + '</div>') +
       '<p style="margin-top:16px"><a class="secondary-button" href="user-reservations.html#past-reservations">Go to past reservations →</a></p>';
   }
+=======
+    if (pageKey === "profile") return profilePage(false);
+    return pageHeader("Your space", "Dashboard", "");
+  }
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
   function duration(r) {
     const [sh, sm] = r.startTime.split(":").map(Number),
       [eh, em] = r.endTime.split(":").map(Number);
@@ -1111,6 +1138,7 @@
     if ($("#my-reservation-list")) filterMyReservations();
     if ($("#admin-reservation-list")) filterAdminReservations();
     if ($("#log-list")) filterLogs();
+<<<<<<< HEAD
     if ($("#feedback-list")) filterFeedback();
     if ($("#start-time")) updateTimeOptions();
   }
@@ -1140,6 +1168,10 @@
     }).join("") : '<div class="empty-state"><strong>No feedback found</strong>Feedback submitted by users will appear here after their auditorium reservations.</div>';
   }
 
+=======
+    if ($("#start-time")) updateTimeOptions();
+  }
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
   function updateTimeOptions() {
     const date = $("#booking-date").value,
       start = $("#start-time"),
@@ -1619,13 +1651,19 @@
       )
         filterAdminReservations();
       if (event.target.id === "log-action") filterLogs();
+<<<<<<< HEAD
       if (["feedback-rating", "feedback-sort"].includes(event.target.id)) filterFeedback();
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     });
     document.addEventListener("input", (event) => {
       if (event.target.id === "reservation-search") filterMyReservations();
       if (event.target.id === "user-search") filterUsers();
       if (event.target.id === "log-search") filterLogs();
+<<<<<<< HEAD
       if (event.target.id === "feedback-search") filterFeedback();
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
       if (event.target.id === "admin-reservation-search")
         filterAdminReservations();
     });
@@ -1633,6 +1671,7 @@
       event.preventDefault();
       const form = event.target,
         message = form.querySelector(".form-message");
+<<<<<<< HEAD
       if (form.classList.contains("feedback-form")) {
         const data = new FormData(form);
         const result = D.submitFeedback({
@@ -1648,6 +1687,8 @@
         refreshDynamic();
         return;
       }
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
       if (form.id === "login-form") {
         const data = new FormData(form),
           email = String(data.get("email") || "").trim(),

@@ -91,7 +91,10 @@
         createdAt: stamp(-10000),
       },
     ],
+<<<<<<< HEAD
     feedbacks: [],
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     reservations: [
       {
         id: "r-1",
@@ -199,7 +202,10 @@
         !Array.isArray(parsed.reservations)
       )
         return initialState();
+<<<<<<< HEAD
       if (!Array.isArray(parsed.feedbacks)) parsed.feedbacks = [];
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
       return parsed;
     } catch (error) {
       console.error("Could not read the AuditoRes demo state.", error);
@@ -288,6 +294,7 @@
     log,
     overlap,
     saveReservation,
+<<<<<<< HEAD
     submitFeedback(fields) {
       const reservation = state.reservations.find((item) => item.id === fields.reservationId);
       if (!reservation || reservation.userId !== api.currentUser?.id)
@@ -309,6 +316,8 @@
       persist();
       return { ok: true, feedback };
     },
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     reset() {
       state = initialState();
       persist();

@@ -1614,6 +1614,7 @@ p {
     transition: none !important;
   }
 }
+<<<<<<< HEAD
 
 /* Admin feedback management */
 .feedback-admin-card { padding: 20px; }
@@ -1625,3 +1626,5 @@ p {
 .feedback-comment { margin:0; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
 .feedback-date { margin-top:14px; font-size:var(--text-xs); }
 @media (max-width:600px) { .feedback-admin-top { flex-direction:column; gap:8px; } }
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96

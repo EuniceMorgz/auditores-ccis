@@ -34,8 +34,11 @@ The user and admin navigation markup is in each authenticated page's HTML. `app.
 ## Visual theme and dark mode
 
 `style.css` holds the whole light-orange theme as CSS variables at the top of the file. Dark mode redefines those variables under `:root[data-theme="dark"]`. `theme.js` adds the sun/moon button to the navbar (a floating button on the sign-in, register and reset pages) and remembers the choice in localStorage under `auditores.theme`, separate from the app data. No logic in `app.js` or `data.js` was changed.
+<<<<<<< HEAD
 
 
 ## Admin feedback management
 
 Administrators can open **Feedback** from the admin navigation to review submitted auditorium feedback. The page displays total responses, average rating and positive (4–5 star) ratings, with search, rating filters and sorting. In this static prototype, feedback is stored in localStorage with the other demo data. The NestJS backend also exposes `GET /api/feedback` for authenticated administrators; connect the frontend to that endpoint to use database-backed feedback.
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
