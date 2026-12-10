@@ -91,6 +91,10 @@
         createdAt: stamp(-10000),
       },
     ],
+<<<<<<< HEAD
+    feedbacks: [],
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     reservations: [
       {
         id: "r-1",
@@ -198,6 +202,10 @@
         !Array.isArray(parsed.reservations)
       )
         return initialState();
+<<<<<<< HEAD
+      if (!Array.isArray(parsed.feedbacks)) parsed.feedbacks = [];
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
       return parsed;
     } catch (error) {
       console.error("Could not read the AuditoRes demo state.", error);
@@ -286,6 +294,30 @@
     log,
     overlap,
     saveReservation,
+<<<<<<< HEAD
+    submitFeedback(fields) {
+      const reservation = state.reservations.find((item) => item.id === fields.reservationId);
+      if (!reservation || reservation.userId !== api.currentUser?.id)
+        return { ok: false, message: "Reservation not found." };
+      const reservationEnd = new Date(reservation.date + "T" + reservation.endTime + ":00");
+      if (!["Completed", "Approved"].includes(reservation.status) || reservationEnd.getTime() > Date.now())
+        return { ok: false, message: "Feedback is available after your approved auditorium booking has ended." };
+      if (state.feedbacks.some((item) => item.reservationId === reservation.id))
+        return { ok: false, message: "You have already submitted feedback for this reservation." };
+      const feedback = {
+        id: uid("feedback"), reservationId: reservation.id, userId: api.currentUser.id,
+        rating: Number(fields.rating), comment: String(fields.comment || "").trim(),
+        createdAt: new Date().toISOString(),
+      };
+      if (!Number.isInteger(feedback.rating) || feedback.rating < 1 || feedback.rating > 5 || feedback.comment.length < 3)
+        return { ok: false, message: "Choose a rating and write at least 3 characters of feedback." };
+      state.feedbacks.unshift(feedback);
+      log(api.currentUser.name, "Feedback submitted", reservation.eventName + " · " + feedback.rating + "/5 stars");
+      persist();
+      return { ok: true, feedback };
+    },
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
     reset() {
       state = initialState();
       persist();

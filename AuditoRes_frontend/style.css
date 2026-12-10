@@ -1627,3 +1627,17 @@ p {
     transition: none !important;
   }
 }
+<<<<<<< HEAD
+
+/* Admin feedback management */
+.feedback-admin-card { padding: 20px; }
+.feedback-admin-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+.feedback-admin-top h3 { margin:0 0 4px; }
+.feedback-admin-top .muted, .feedback-date { margin:0; }
+.feedback-stars { color:#d58a13; letter-spacing:2px; white-space:nowrap; font-size:1.1rem; }
+.feedback-event { margin:16px 0 8px; color:var(--ink); }
+.feedback-comment { margin:0; line-height:1.65; white-space:pre-wrap; overflow-wrap:anywhere; }
+.feedback-date { margin-top:14px; font-size:var(--text-xs); }
+@media (max-width:600px) { .feedback-admin-top { flex-direction:column; gap:8px; } }
+=======
+>>>>>>> d3cb9c0167434a8c47e4023edf6494c8b0b1eb96
